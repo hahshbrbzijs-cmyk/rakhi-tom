@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="theme-color" content="#fff8f3">
+<title>Rakhi Special ❤️</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fffaf5;color:#492b2b;font-family:Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:99;border:8px solid transparent;border-image:repeating-linear-gradient(45deg,#e84855 0 10px,#f28c28 10px 20px,#fff 20px 30px) 8}
+button{font:inherit;cursor:pointer}
+.app{width:min(100%,560px);margin:auto;padding:25px 18px 50px}
+.screen{display:none;min-height:calc(100vh - 70px);padding:25px 0;animation:in .4s ease}
+.screen.active{display:flex;flex-direction:column}
+.center{justify-content:center;align-items:center;text-align:center}
+@keyframes in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+h1,h2,h3{font-family:cursive;color:#b92d3b;line-height:1.05}
+h1{font-size:45px}h2{font-size:40px}p{line-height:1.65}
+.card{background:white;border:2px solid #ffd0b4;border-radius:28px;padding:28px 20px;box-shadow:0 12px 30px #aa46201f;width:100%;text-align:center}
+.decor{font-size:28px;margin-bottom:18px}
+.btn{border:2px solid #e84855;background:white;color:#b92d3b;border-radius:999px;padding:13px 23px;font-weight:bold;margin:7px;box-shadow:0 4px 0 #f7c5ae;transition:.2s}
+.btn:active{transform:translateY(4px);box-shadow:none}
+.primary{background:linear-gradient(135deg,#e84855,#f06b3e);color:white}
+.orange{border-color:#f28c28;background:#fff8ed;color:#a95310}
+.gifts{display:grid;gap:17px;width:100%}
+.gift{min-height:135px;border:2px solid #ef9673;border-radius:25px;background:linear-gradient(135deg,#fff,#fff3e7);box-shadow:0 12px 30px #aa46201f;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:.2s}
+.gift:active{transform:scale(.97)}
+.gift-icon{font-size:55px}.gift span{font-family:cursive;font-size:28px;font-weight:bold;color:#b92d3b}
+.bigheart{font-size:70px;animation:beat 1.3s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}20%{transform:scale(1.15)}40%{transform:scale(1)}}
+.certificate,.award{margin-top:28px;background:#fffdf5;border:5px double #f28c28;border-radius:25px;padding:35px 20px;text-align:center}
+.recipient,.awardname{display:inline-block;font-family:cursive;font-size:38px;font-weight:bold;color:#b92d3b;background:#ffe7e8;padding:6px 28px;border-radius:999px;margin:12px}
+.funny{background:#fff6e9;border-radius:20px;padding:15px;text-align:left;margin:20px 0}
+.messagebox{white-space:pre-line;background:#fff8f0;border:2px dashed #f1a06f;border-radius:20px;padding:18px;margin-top:15px;line-height:1.7;font-size:14px;text-align:left}
+.best{font-family:cursive;font-size:36px;font-weight:bold;color:#e84855;margin-top:20px}
+.final{margin-top:28px;text-align:center}
+.confetti{position:fixed;z-index:200;pointer-events:none;animation:fall 3s linear forwards}
+@keyframes fall{from{transform:translateY(-30px) rotate(0);opacity:1}to{transform:translateY(110vh) rotate(600deg);opacity:0}}
+.heart{position:fixed;z-index:150;pointer-events:none;animation:rise 3s ease-out forwards}
+@keyframes rise{to{transform:translateY(-120px) scale(1.5);opacity:0}}
+.small{font-size:13px;opacity:.6}
+
+/* ORIGINAL GIFT ANIMATIONS */
+.scene{height:230px;border-radius:22px;background:linear-gradient(#fff8ed,#ffe8d2);border:2px solid #ffd0b4;position:relative;overflow:hidden;margin:0 0 22px}
+.scene:after{content:"";position:absolute;left:0;right:0;bottom:0;height:38px;background:#f4c98f;border-top:3px solid #d89c59}
+.sun{position:absolute;width:46px;height:46px;border-radius:50%;background:#ffd45c;right:25px;top:22px;box-shadow:0 0 0 8px #ffd45c33}
+.cloud{position:absolute;width:75px;height:25px;border-radius:30px;background:#fff;top:45px;left:25px;opacity:.9}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud:before{width:35px;height:35px;left:12px;top:-17px}.cloud:after{width:42px;height:42px;right:8px;top:-22px}
+.cat,.mouse{position:absolute;bottom:31px;z-index:3}
+.cat{left:15px;animation:catRun 3.6s ease-in-out infinite}
+.mouse{right:25px;animation:mouseRun 3.6s ease-in-out infinite}
+.bodyshape{width:54px;height:42px;border-radius:48% 48% 42% 42%;position:relative}
+.cat .bodyshape{background:#777}.mouse .bodyshape{background:#b57a58;width:42px;height:32px}
+.head{position:absolute;width:42px;height:42px;border-radius:50%;left:5px;top:-25px}
+.cat .head{background:#777}.mouse .head{background:#b57a58;width:32px;height:32px;left:4px;top:-20px}
+.ear{position:absolute;width:14px;height:14px;transform:rotate(45deg);top:-5px}
+.cat .ear{background:#777}.mouse .ear{background:#b57a58;width:11px;height:11px}
+.ear.l{left:3px}.ear.r{right:3px}
+.eye{position:absolute;width:5px;height:5px;border-radius:50%;background:#222;top:14px}
+.cat .eye{left:13px}.cat .eye.r{left:27px}.mouse .eye{left:9px}
+.tail{position:absolute;width:55px;height:28px;border:6px solid #777;border-left:0;border-bottom:0;border-radius:0 35px 0 0;right:-42px;top:4px;transform:rotate(18deg)}
+.mouse .tail{width:38px;height:20px;border-color:#b57a58;right:-28px}
+.ball{position:absolute;width:28px;height:28px;border-radius:50%;background:#e84855;bottom:38px;left:46%;z-index:2;animation:ballBounce 3.6s ease-in-out infinite}
+@keyframes catRun{0%,100%{left:15px}45%{left:54%}65%{left:28%}}
+@keyframes mouseRun{0%,100%{right:25px}45%{right:20%}65%{right:48%}}
+@keyframes ballBounce{0%,100%{transform:translate(0,0)}35%{transform:translate(20px,-55px)}60%{transform:translate(-15px,-15px)}}
+.sibling-scene{height:230px;border-radius:22px;background:linear-gradient(#bce7ff 0 65%,#83c96b 65%);border:2px solid #a7d7ef;position:relative;overflow:hidden;margin-bottom:22px}
+.sibling-sun{position:absolute;width:42px;height:42px;border-radius:50%;background:#ffd45c;right:22px;top:18px}
+.person{position:absolute;bottom:25px;width:48px;height:75px;border-radius:22px 22px 12px 12px;z-index:2}
+.person:before{content:"";position:absolute;width:40px;height:40px;border-radius:50%;left:4px;top:-30px;background:#f2b07f}
+.person:after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;top:25px;left:18px;box-shadow:18px 2px 0 #fff}
+.bro{left:30%;background:#4d78c2;animation:argue .9s ease-in-out infinite alternate}
+.sis{right:30%;background:#e66b8d;animation:argue2 .9s ease-in-out infinite alternate}
+@keyframes argue{from{transform:translateX(-4px) rotate(-2deg)}to{transform:translateX(5px) rotate(3deg)}}
+@keyframes argue2{from{transform:translateX(4px) rotate(2deg)}to{transform:translateX(-5px) rotate(-3deg)}}
+.spark{position:absolute;font-size:25px;animation:pop 1.4s ease-in-out infinite}
+.spark.one{left:43%;top:70px}.spark.two{right:43%;top:110px;animation-delay:.5s}
+@keyframes pop{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
+.heart-scene{height:230px;border-radius:22px;background:radial-gradient(circle at center,#fff,#ffe5e9);border:2px solid #ffc1ca;position:relative;overflow:hidden;margin-bottom:22px}
+.big-h{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-size:85px;animation:heartFloat 2s ease-in-out infinite}
+.mini-h{position:absolute;font-size:24px;animation:floatAround 3s ease-in-out infinite}
+.mini-h.a{left:18%;top:30%}.mini-h.b{right:18%;top:55%;animation-delay:.8s}.mini-h.c{left:25%;bottom:20%;animation-delay:1.3s}
+@keyframes heartFloat{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-56%) scale(1.12)}}
+@keyframes floatAround{50%{transform:translateY(-18px) rotate(12deg)}}
+
+/* Refined red / pink / black theme */
+body{
+background:
+radial-gradient(circle at 15% 10%,#ffe0e9 0,transparent 30%),
+radial-gradient(circle at 90% 85%,#ffd2df 0,transparent 28%),
+#fff7f8;
+color:#351f25
+}
+h1,h2,h3{color:#a71942}
+.card{
+border-color:#f3b2c3;
+box-shadow:0 14px 35px rgba(55,10,25,.10)
+}
+.btn{
+border-color:#c51d50;
+color:#a71942;
+box-shadow:0 4px 0 #e8a1b5
+}
+.primary{
+background:linear-gradient(135deg,#a71942,#e83f73)
+;color:#fff
+}
+.gift{
+border-color:#e68aa7;
+background:linear-gradient(135deg,#fff,#ffe9f0)
+}
+.gift span{color:#a71942}
+.gift-card-one{
+background:linear-gradient(145deg,#fff,#fff0f5)
+}
+.gift-card-two{
+background:linear-gradient(145deg,#fff,#ffe9ef)
+}
+.gift-card-three{
+background:linear-gradient(145deg,#1d1820,#351f2a 55%,#741b3d);
+color:#fff;
+border-color:#a85b78;
+box-shadow:0 16px 40px rgba(0,0,0,.25)
+}
+.gift-card-three h2{color:#ff9dbb}
+.gift-card-three .lead{color:#ffd9e4}
+.gift-card-three .btn{
+background:#ff5b8d;
+border-color:#ff9dbb;
+color:#180d12;
+box-shadow:0 4px 0 #8e244d
+}
+.gift-symbol{
+font-size:64px;
+font-family:Georgia,serif;
+color:#c51d50;
+margin-bottom:12px
+}
+.gift-card-three .gift-symbol{color:#ff6f9b}
+.lead{font-size:19px;font-weight:bold}
+
+
+/* Gift-card artwork: original CSS illustrations */
+.gift-art{
+height:220px;
+border-radius:22px;
+position:relative;
+overflow:hidden;
+margin-bottom:22px;
+border:1px solid rgba(255,255,255,.35)
+}
+.pink-art{
+background:radial-gradient(circle at 50% 45%,#ffb7ce,#e85d88 45%,#9d1747);
+}
+.blue-art{
+background:radial-gradient(circle at 50% 40%,#b7e7ff,#5888c7 45%,#26365e);
+}
+.dark-art{
+background:radial-gradient(circle at 50% 45%,#6b173c,#281b29 48%,#09090d);
+}
+.art-ring{
+position:absolute;
+width:128px;height:128px;
+border:2px solid rgba(255,255,255,.75);
+border-radius:50%;
+left:50%;top:50%;
+transform:translate(-50%,-50%);
+animation:ringPulse 2s ease-in-out infinite
+}
+.art-ring:before,.art-ring:after{
+content:"";
+position:absolute;
+border:1px solid rgba(255,255,255,.45);
+border-radius:50%;
+inset:12px
+}
+.art-ring:after{inset:25px}
+.art-heart{
+position:absolute;
+left:50%;top:50%;
+transform:translate(-50%,-50%);
+font-size:78px;color:#fff;
+text-shadow:0 0 22px #fff;
+animation:heartPop 1.6s ease-in-out infinite
+}
+.art-star{
+position:absolute;color:#fff;font-size:28px;
+animation:twinkle 1.5s ease-in-out infinite
+}
+.art-star{left:18%;top:23%}
+.art-dot{
+position:absolute;width:9px;height:9px;border-radius:50%;
+background:#fff;box-shadow:0 0 10px #fff
+}
+.d1{right:20%;top:25%}.d2{left:25%;bottom:25%}.d3{right:25%;bottom:22%}
+
+.art-moon{
+position:absolute;width:88px;height:88px;border-radius:50%;
+background:#fff3bf;left:50%;top:48%;
+transform:translate(-50%,-50%);
+box-shadow:0 0 35px #fff3bf99
+}
+.art-moon:after{
+content:"";position:absolute;width:88px;height:88px;
+border-radius:50%;background:#5888c7;left:28px;top:-12px
+}
+.art-star.s1{left:16%;top:24%}.art-star.s2{right:18%;top:32%}.art-star.s3{left:25%;bottom:22%}
+.art-bubble{
+position:absolute;border-radius:50%;
+width:38px;height:38px;background:#ffffff33;
+border:1px solid #ffffff66;color:#fff;
+display:flex;align-items:center;justify-content:center;
+font-weight:bold;font-size:20px;
+animation:floatBubble 2.5s ease-in-out infinite
+}
+.b1{left:20%;bottom:28%}.b2{right:20%;bottom:20%;animation-delay:.8s}
+
+.dark-glow{
+position:absolute;width:155px;height:155px;border-radius:50%;
+left:50%;top:50%;transform:translate(-50%,-50%);
+background:#ff4f8b33;filter:blur(3px);
+animation:darkPulse 2s ease-in-out infinite
+}
+.dark-heart{
+position:absolute;left:50%;top:50%;
+transform:translate(-50%,-50%);
+font-size:92px;color:#ff6b9d;
+text-shadow:0 0 30px #ff3e83;
+animation:heartPop 1.8s ease-in-out infinite
+}
+.dark-star{position:absolute;color:#ffc5d8;font-size:25px;animation:twinkle 1.6s ease-in-out infinite}
+.ds1{left:18%;top:25%}.ds2{right:19%;top:28%;animation-delay:.5s}.ds3{right:28%;bottom:22%;animation-delay:1s}
+
+.tease-note{
+background:#fff4f7;
+border-left:4px solid #d52a5c;
+border-radius:16px;
+padding:10px 14px;
+margin:18px 0;
+text-align:left
+}
+.blue-note{
+background:#f0f7ff;
+border-left-color:#456fb2
+}
+.gift-card-three .tease-note{
+background:#241720;
+border-left-color:#ff6b9d;
+color:#ffe4ed
+}
+
+@keyframes ringPulse{
+0%,100%{transform:translate(-50%,-50%) scale(.92);opacity:.65}
+50%{transform:translate(-50%,-50%) scale(1.05);opacity:1}
+}
+@keyframes heartPop{
+0%,100%{transform:translate(-50%,-50%) scale(1)}
+50%{transform:translate(-50%,-50%) scale(1.12)}
+}
+@keyframes twinkle{
+0%,100%{opacity:.35;transform:scale(.75) rotate(0)}
+50%{opacity:1;transform:scale(1.2) rotate(20deg)}
+}
+@keyframes floatBubble{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-12px)}
+}
+@keyframes darkPulse{
+0%,100%{transform:translate(-50%,-50%) scale(.85);opacity:.55}
+50%{transform:translate(-50%,-50%) scale(1.12);opacity:1}
+}
+
+
+.reveal-btn{min-height:110px;padding:20px}
+.reveal-btn .gift-icon{font-family:Georgia,serif;font-size:45px;color:#b92d3b}
+.reveal-btn span{font-family:Arial,sans-serif;font-size:17px;text-align:center;line-height:1.35}
+.certificate-card{background:linear-gradient(145deg,#fff,#fff7e8)}
+.certificate-paper{background:#fffdf5;border:5px double #b98a2e;border-radius:8px;padding:28px 18px;box-shadow:inset 0 0 0 2px #f4df9c}
+.certificate-paper h2{color:#7e5b18;font-family:Georgia,serif;font-size:31px}
+.certificate-top,.certificate-bottom{color:#b98a2e;letter-spacing:8px;font-size:18px}
+.certificate-seal{width:58px;height:58px;border:3px solid #b98a2e;border-radius:50%;margin:15px auto;display:flex;align-items:center;justify-content:center;color:#b98a2e;font-size:28px}
+.certificate-small{font-size:13px;opacity:.7}
+.certificate-line{height:1px;background:#b98a2e;margin:22px 12%}
+.letter-card{background:linear-gradient(145deg,#fff,#fff0f5)}
+.letter-paper{background:#fffafc;border:2px solid #e5a2b9;border-radius:8px;padding:28px 20px;text-align:left;box-shadow:0 8px 25px rgba(80,20,40,.08);position:relative}
+.letter-paper:before{content:"";position:absolute;inset:10px;border:1px dashed #e5a2b9;pointer-events:none;border-radius:5px}
+.letter-paper>*{position:relative}
+.letter-top{text-align:center;font-size:12px;letter-spacing:2px;color:#a71942;font-weight:bold;margin-bottom:16px}
+.letter-paper h2{text-align:center;font-size:34px}
+.signature{text-align:right;font-family:cursive;font-size:26px;color:#a71942}
+
+
+.gift.locked{
+opacity:.55;
+filter:grayscale(.25);
+cursor:not-allowed;
+}
+.gift.locked .gift-icon:after{
+content:" 🔒";
+font-size:18px;
+}
+.progress-note{
+background:#fff1f5;
+border:1px solid #efabc0;
+border-radius:16px;
+padding:10px 14px;
+text-align:center;
+font-size:13px;
+color:#8d2949;
+margin:8px 0 18px;
+}
+
+
+.warning-card{
+background:linear-gradient(145deg,#fff,#fff0f4);
+border-color:#e9a0b7;
+}
+.warning-icon{
+font-size:58px;
+margin-bottom:8px;
+animation:bellShake .9s ease-in-out infinite;
+}
+.warning-label{
+font-size:12px;
+font-weight:800;
+letter-spacing:2px;
+color:#a71942;
+}
+.warning-card h2{
+font-size:36px;
+margin:12px 0;
+}
+.warning-main{
+font-size:19px;
+font-weight:bold;
+color:#a71942;
+}
+.warning-note{
+margin:22px 0;
+padding:13px 15px;
+border-radius:16px;
+background:#fff8fa;
+border:1px dashed #d889a4;
+font-family:cursive;
+font-size:17px;
+}
+@keyframes bellShake{
+0%,100%{transform:rotate(0)}
+20%{transform:rotate(-8deg)}
+40%{transform:rotate(8deg)}
+60%{transform:rotate(-5deg)}
+80%{transform:rotate(5deg)}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+
+<section id="intro" class="screen active center">
+<div class="decor">🪔 ❤️ 🪢 ❤️ 🪔</div>
+<div class="card">
+<h1>Look what I made for my sister on Rakhi special ❤️</h1>
+<p>I have made something for you...<br><strong>Do you wanna see it?</strong></p>
+<button class="btn primary" onclick="go('gifts')">YES ❤️</button>
+<button class="btn" onclick="go('no')">NO 😭</button>
+</div>
+<p class="small">Made by your brother with sibling love 😂</p>
+</section>
+
+<section id="no" class="screen center">
+<div class="card">
+<div style="font-size:75px">😭</div>
+<h2>HOW DARE YOU?! 😭</h2>
+<p>I spent precious brother energy making this!<br>You have exactly ONE choice now. 😂</p>
+<button class="btn primary" onclick="go('intro')">TRY AGAIN</button>
+</div>
+</section>
+
+
+<section id="gifts" class="screen">
+
+<h2 style="text-align:center">Each gift has something 🎁</h2>
+<p style="text-align:center">Click on them, one by one!</p>
+<div id="progressNote" class="progress-note">Start with Gift 1 ❤️</div>
+
+<div class="gifts">
+
+<button id="giftButton1" class="gift" onclick="openGift(1)">
+<div class="gift-icon">🎁</div>
+<span>Gift 1</span>
+</button>
+
+<button id="giftButton2" class="gift locked" onclick="openGift(2)">
+<div class="gift-icon">🎁</div>
+<span>Gift 2</span>
+</button>
+
+<button id="giftButton3" class="gift locked" onclick="openGift(3)">
+<div class="gift-icon">🎁</div>
+<span>Gift 3</span>
+</button>
+
+<button id="certificateButton" class="gift reveal-btn locked" onclick="openCertificate()">
+<div class="gift-icon">♡</div>
+<span>Do you want to see your certificate?</span>
+</button>
+
+<button id="letterButton" class="gift reveal-btn locked" onclick="openLetter()">
+<div class="gift-icon">✉</div>
+<span>Do you want to see the letter from your brother Jerry?</span>
+</button>
+
+</div>
+
+</section>
+
+<section id="certificate" class="screen center">
+<div class="card certificate-card">
+<div class="certificate-paper">
+<div class="certificate-top">✦ ✦ ✦</div>
+<div class="certificate-seal">★</div>
+<h2>BEST SISTER OF THE WORLD</h2>
+<p class="certificate-small">This certificate is proudly presented to</p>
+<div class="recipient">TOM</div>
+<p>
+For being an amazing sister,
+a great friend,
+and one of the most special people in my life.
+</p>
+<div class="certificate-line"></div>
+<p class="certificate-small">Presented by your small brother Jerry</p>
+<div class="certificate-bottom">✦ ✦ ✦</div>
+</div>
+<button class="btn primary" onclick="completeCertificate()">BACK TO GIFTS</button>
+</div>
+</section>
+
+<section id="letter" class="screen center">
+<div class="card letter-card">
+<div class="letter-paper">
+<div class="letter-top">A LITTLE LETTER FOR TOM</div>
+<h2>From Your Brother Jerry ❤️</h2>
+
+<p>
+Just a small note for you, Tom.
+Thank you for being there,
+for the random talks, the jokes,
+and all the little moments we share.
+</p>
+
+<p>
+And yes, sometimes you ignore me so perfectly
+that I have to wonder if I'm even talking to you. 😂
+</p>
+
+<p>
+But that's okay — I'll still come back and annoy you again.
+That's what brothers are for. ❤️
+</p>
+
+<p class="signature">— Your Jerry</p>
+</div>
+
+<button class="btn primary" onclick="completeLetter()">BACK TO GIFTS</button>
+
+<div class="card final" style="margin-top:28px">
+<p>Thanks for reading all these. ❤️</p>
+<p>Happy Raksha Bandhan to all your families! 🪢❤️</p>
+<p style="font-family:cursive;font-size:24px;color:#a71942">
+From your small brother Jerry.
+</p>
+</div>
+
+</div>
+</section>
+
+
+<section id="warning" class="screen center">
+<div class="card warning-card">
+<div class="warning-icon">🔔</div>
+<div class="warning-label">A LITTLE WARNING</div>
+<h2>Don't skip ahead ❤️</h2>
+<p class="warning-main">
+Some things are better when you start from the beginning.
+</p>
+<p>
+Take your time, read each part, and let every little surprise
+come one after another.
+</p>
+<div class="warning-note">
+A small piece of hard work from your brother Jerry. ❤️
+</div>
+<button class="btn primary" onclick="go('gifts')">
+OK, I'LL START FROM THE BEGINNING
+</button>
+</div>
+</section>
+
+<section id="gift1" class="screen center">
+<div class="card gift-card-one">
+<div class="gift-art pink-art">
+  <div class="art-ring"></div>
+  <div class="art-star">✦</div>
+  <div class="art-heart">♥</div>
+  <div class="art-dot d1"></div><div class="art-dot d2"></div><div class="art-dot d3"></div>
+</div>
+
+<h2>For My Favorite Sister</h2>
+
+<p class="lead">
+You are not my sister only — you're one of the bestest friends I could ever have.
+</p>
+
+<p>
+You're basically my first female friend, so I guess I had no choice but to get used to your nonsense. 😂
+</p>
+
+<div class="tease-note">
+<p><strong>A small reminder:</strong></p>
+<p>You annoy me, I annoy you, we both pretend we're done talking...</p>
+<p>...and somehow we're talking again five minutes later. 😂</p>
+</div>
+
+<p>
+But honestly, that's one of the things that makes our bond special.
+</p>
+
+<button class="btn primary" onclick="backFromGift(1)">BACK TO GIFTS</button>
+</div>
+</section>
+
+<section id="gift2" class="screen center">
+<div class="card gift-card-two">
+<div class="gift-art blue-art">
+  <div class="art-moon"></div>
+  <div class="art-star s1">✦</div><div class="art-star s2">✦</div><div class="art-star s3">✦</div>
+  <div class="art-bubble b1">!</div><div class="art-bubble b2">?</div>
+</div>
+
+<h2>Sibling Mode: ON</h2>
+
+<p class="lead">
+You're my sister, my best friend, and occasionally my personal headache. 😂
+</p>
+
+<div class="tease-note blue-note">
+<p><strong>Let's be honest...</strong></p>
+<p>You can be annoying.</p>
+<p>I can be annoying.</p>
+<p>Sometimes we both deserve a timeout. 😂</p>
+<p>But when something actually matters, we're always there for each other.</p>
+</div>
+
+<p>
+So yes, I will keep teasing you. That's literally part of the sibling package.
+</p>
+
+<button class="btn primary" onclick="backFromGift(2)">BACK TO GIFTS</button>
+</div>
+</section>
+
+<section id="gift3" class="screen center">
+<div class="card gift-card-three">
+<div class="gift-art dark-art">
+  <div class="dark-glow"></div>
+  <div class="dark-heart">♥</div>
+  <div class="dark-star ds1">✦</div><div class="dark-star ds2">✦</div>
+  <div class="dark-star ds3">✦</div>
+</div>
+
+<h2>A Little Something From Me</h2>
+
+<p class="lead">
+Tom, you're not just my sister. You're one of my best friends.
+</p>
+<p>
+No matter how much we fight, tease or annoy each other,
+you'll always have a special place in my life.
+</p>
+
+<p>
+Happy Raksha Bandhan, Tom.<br>
+— Your Brother
+</p>
+
+<button class="btn primary" onclick="backFromGift(3)">BACK TO GIFTS</button>
+</div>
+</section>
+</div>
+
+
+
+
+
+
+<script>
+let progress = 0;
+// 0 = only Gift 1
+// 1 = Gift 1 + Gift 2
+// 2 = Gifts 1-3
+// 3 = Gifts 1-3 + Certificate
+// 4 = Everything, including Letter
+
+function go(id){
+  document.querySelectorAll(".screen").forEach(function(s){
+    s.classList.remove("active");
+  });
+  const target = document.getElementById(id);
+  if(target){
+    target.classList.add("active");
+    window.scrollTo(0,0);
+  }
+}
+
+function warning(){
+  go("warning");
+}
+
+function openGift(n){
+  if(n === 1 && progress >= 0){
+    go("gift1");
+  }else if(n === 2 && progress >= 1){
+    go("gift2");
+  }else if(n === 3 && progress >= 2){
+    go("gift3");
+  }else{
+    warning();
+  }
+}
+
+function backFromGift(n){
+  if(n === 1 && progress < 1){
+    progress = 1;
+  }else if(n === 2 && progress < 2){
+    progress = 2;
+  }else if(n === 3 && progress < 3){
+    progress = 3;
+  }
+  updateProgress();
+  go("gifts");
+}
+
+function openCertificate(){
+  if(progress >= 3){
+    go("certificate");
+  }else{
+    warning();
+  }
+}
+
+function completeCertificate(){
+  if(progress < 4){
+    progress = 4;
+  }
+  updateProgress();
+  go("gifts");
+}
+
+function openLetter(){
+  if(progress >= 4){
+    go("letter");
+  }else{
+    warning();
+  }
+}
+
+function completeLetter(){
+  progress = 4;
+  updateProgress();
+  go("gifts");
+}
+
+function updateProgress(){
+  const b1 = document.getElementById("giftButton1");
+  const b2 = document.getElementById("giftButton2");
+  const b3 = document.getElementById("giftButton3");
+  const bc = document.getElementById("certificateButton");
+  const bl = document.getElementById("letterButton");
+
+  [b1,b2,b3,bc,bl].forEach(function(b){
+    if(b) b.classList.add("locked");
+  });
+
+  // Cumulative unlock: previously completed items NEVER lock again.
+  if(progress >= 0 && b1) b1.classList.remove("locked");
+  if(progress >= 1 && b2) b2.classList.remove("locked");
+  if(progress >= 2 && b3) b3.classList.remove("locked");
+  if(progress >= 3 && bc) bc.classList.remove("locked");
+  if(progress >= 4 && bl) bl.classList.remove("locked");
+
+  const note = document.getElementById("progressNote");
+  if(note){
+    if(progress === 0) note.textContent = "Start with Gift 1 ❤️";
+    else if(progress === 1) note.textContent = "Gift 1 complete — Gift 2 is ready 💗";
+    else if(progress === 2) note.textContent = "Gift 2 complete — Gift 3 is ready 💗";
+    else if(progress === 3) note.textContent = "Gift 3 complete — your certificate is ready 🏆";
+    else note.textContent = "Everything is revealed. ❤️";
+  }
+}
+
+updateProgress();
+</script>
+
+</body>
+</html>
